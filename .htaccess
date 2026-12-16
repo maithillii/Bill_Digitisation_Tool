@@ -1,3 +1,15 @@
 Header set Access-Control-Allow-Origin "http://localhost:5180"
 Header set Access-Control-Allow-Headers "Content-Type, X-API-KEY"
 Header set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+
+# Bill images are served only through Endpoints/image.php (which checks the API key).
+# Block direct web access to uploads, migrations, Core and config files.
+<IfModule mod_alias.c>
+    RedirectMatch 403 (?i)/(uploads|migrations|Core)/
+</IfModule>
+
+<FilesMatch "^(config|config\.example)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>

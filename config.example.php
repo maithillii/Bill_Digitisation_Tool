@@ -6,11 +6,13 @@ define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_NAME', 'bill_digitisation');
 
-define('BACKEND_API_KEY', 'bill-digitisation-dev-key');
+// Change this to a long random string before deploying anywhere public.
+define('BACKEND_API_KEY', 'change-me-to-a-long-random-string');
 define('GEMINI_API_KEY', 'REPLACE_ME__GEMINI_API_KEY');
 define('GEMINI_MODEL', 'gemini-2.0-flash');
 
-define('Debug_Mode', true);
+// Set to true only on your own machine: it shows error details in API responses.
+define('Debug_Mode', false);
 define('FRONTEND_ORIGIN', 'http://localhost:5180');
 define('UPLOAD_MAX_BYTES', 5 * 1024 * 1024);
 define('MAX_IMAGES_PER_BILL', 3);

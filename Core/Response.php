@@ -29,4 +29,15 @@ class Response
     {
         self::json(array_merge(['ok' => true], $data), $status);
     }
+
+    /**
+     * Log the real error on the server and send the client a safe message.
+     * The exception detail is only included when Debug_Mode is on.
+     */
+    public static function serverError(Throwable $e, string $publicMessage = 'Something went wrong. Please try again.'): void
+    {
+        error_log('[bill-digitisation] ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+        $extra = (defined('Debug_Mode') && Debug_Mode) ? ['detail' => $e->getMessage()] : [];
+        self::error($publicMessage, 500, $extra);
+    }
 }

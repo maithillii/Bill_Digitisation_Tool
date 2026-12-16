@@ -6,7 +6,7 @@ class Gemini
     public static function extractBill(array $imageParts, array $corrections, array $languages): array
     {
         if (GEMINI_API_KEY === '' || str_starts_with(GEMINI_API_KEY, 'REPLACE_ME')) {
-            throw new RuntimeException('GEMINI_API_KEY is not configured in API_Files/config.php');
+            throw new RuntimeException('GEMINI_API_KEY is not configured in config.php');
         }
 
         $langList = $languages ? implode(', ', $languages) : 'en, hi';

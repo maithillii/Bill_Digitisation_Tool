@@ -1,0 +1,11 @@
+# Local config with real keys and passwords
+config.php
+
+# Uploaded bill images
+uploads/
+
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

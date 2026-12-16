@@ -171,7 +171,12 @@ if ($method === 'POST') {
         foreach ($tempImages as $img) {
             $tempRel = (string) ($img['temp_path'] ?? '');
             $sort = (int) ($img['sort_order'] ?? 0);
-            if ($tempRel === '' || str_contains($tempRel, '..')) {
+            // Only accept files from this upload's temp folder.
+            if (
+                $tempRel === ''
+                || str_contains($tempRel, '..')
+                || !preg_match('#^tmp/[A-Za-z0-9_]+\.(jpg|png|webp)$#', $tempRel)
+            ) {
                 continue;
             }
             $src = dirname(__DIR__) . '/uploads/' . $tempRel;
@@ -198,7 +203,7 @@ if ($method === 'POST') {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        Response::error($e->getMessage(), 500);
+        Response::serverError($e, 'Could not save the bill.');
     }
 }
 
@@ -317,7 +322,7 @@ if ($method === 'PUT' || $method === 'PATCH') {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        Response::error($e->getMessage(), 500);
+        Response::serverError($e, 'Could not save the bill.');
     }
 }
 

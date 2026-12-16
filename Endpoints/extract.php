@@ -113,5 +113,5 @@ try {
         'duplicates' => $duplicates,
     ]);
 } catch (Throwable $e) {
-    Response::error($e->getMessage(), 500);
+    Response::serverError($e, 'Could not read the bill. Please try a clearer photo.');
 }
